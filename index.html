@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moizflix - Unlimited Movies, Web Series & More</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        netflix: {
+                            DEFAULT: '#E50914',
+                            hover: '#F40612',
+                            dark: '#B20710'
+                        },
+                        dark: {
+                            900: '#000000',
+                            800: '#141414',
+                            700: '#232323'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Glows for Glass OS effect */
+        .ambient-glow-red {
+            position: absolute;
+            background: radial-gradient(circle, rgba(229, 9, 20, 0.25) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .ambient-glow-blue {
+            position: absolute;
+            background: radial-gradient(circle, rgba(16, 50, 120, 0.2) 0%, rgba(0, 0, 0, 0) 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Background Movie Grid Overlay */
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://assets.nflxext.com/ffe/siteui/vlv3/c906271d-7184-4eec-83c9-b6d4c1a068be/790cb5f7-6bc8-43bb-a579-0da8498f23de/PK-en-20231127-popsignuptwoweeks-perspective_alpha_website_large.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.35;
+            z-index: -2;
+        }
+        
+        .hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #000000 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.9) 100%);
+            z-index: -1;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.45);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-nav {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 70%, transparent 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        /* Netflix Red Glow Button */
+        .netflix-btn {
+            background-color: #E50914;
+            box-shadow: 0 4px 24px rgba(229, 9, 20, 0.5);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .netflix-btn:hover {
+            background-color: #F40612;
+            box-shadow: 0 8px 32px rgba(229, 9, 20, 0.7);
+            transform: scale(1.02);
+        }
+
+        .glass-btn {
+            background: rgba(40, 40, 40, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col">
+
+    <!-- Global Background Elements -->
+    <div class="hero-bg"></div>
+    <div class="hero-gradient"></div>
+    <div class="ambient-glow-red w-[60vw] h-[60vw] top-[-10%] left-[-10%]"></div>
+    <div class="ambient-glow-blue w-[50vw] h-[50vw] bottom-[10%] right-[-10%]"></div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 glass-nav pt-4 pb-6">
+        <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <h1 class="font-black text-3xl md:text-4xl tracking-tighter text-netflix drop-shadow-[0_2px_10px_rgba(229,9,20,0.5)]">MOIZFLIX</h1>
+            </div>
+            <nav class="hidden md:flex items-center gap-8 font-semibold text-sm text-gray-300">
+                <a href="#features" class="hover:text-white transition-colors">Features</a>
+                <a href="#series" class="hover:text-white transition-colors">Web Series</a>
+                <a href="#setup" class="hover:text-white transition-colors">Ad-Free Setup</a>
+            </nav>
+            <button onclick="visitWebsite()" class="netflix-btn text-white font-bold py-2 px-6 rounded text-sm tracking-wide">
+                Sign In
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="flex-grow flex flex-col items-center justify-center text-center px-6 pt-40 pb-20 max-w-5xl mx-auto w-full z-10 relative">
+        <h1 class="text-5xl md:text-7xl lg:text-[5.5rem] font-black tracking-tight mb-6 leading-[1.1] drop-shadow-2xl">
+            Unlimited Movies,<br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">Web Series</span>, and more.
+        </h1>
+        <p class="text-lg md:text-2xl text-gray-300 max-w-3xl mb-10 font-medium drop-shadow-md">
+            Watch anywhere. Endless binge-watching at your fingertips. Experience the Glass OS web app today.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-2xl">
+            <button onclick="visitWebsite()" class="netflix-btn w-full sm:w-auto text-white font-bold text-xl py-4 px-10 rounded flex items-center justify-center gap-3 group">
+                Watch Now
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="group-hover:translate-x-1 transition-transform"><path d="M5 3l14 9-14 9V3z"/></svg>
+            </button>
+            <a href="#setup" class="glass-btn w-full sm:w-auto text-white font-bold text-xl py-4 px-8 rounded flex items-center justify-center gap-2">
+                Remove Ads Setup <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            </a>
+        </div>
+    </main>
+
+    <!-- Web Series Showcase -->
+    <section id="series" class="py-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-black mb-8 border-l-4 border-netflix pl-4">Trending Web Series</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <!-- Mockup Movie Posters in Glass frames -->
+                <div class="glass-panel rounded-lg p-1.5 cursor-pointer hover:scale-105 transition-transform" onclick="visitWebsite()">
+                    <div class="aspect-[2/3] bg-dark-800 rounded bg-[url('https://image.tmdb.org/t/p/w500/w79QcQvK2hC3xJmXmQ5Vd3zH0bV.jpg')] bg-cover bg-center"></div>
+                </div>
+                <div class="glass-panel rounded-lg p-1.5 cursor-pointer hover:scale-105 transition-transform" onclick="visitWebsite()">
+                    <div class="aspect-[2/3] bg-dark-800 rounded bg-[url('https://image.tmdb.org/t/p/w500/u3bZgnGQ9T01sWNhyveQz0wH0Hl.jpg')] bg-cover bg-center"></div>
+                </div>
+                <div class="glass-panel rounded-lg p-1.5 cursor-pointer hover:scale-105 transition-transform" onclick="visitWebsite()">
+                    <div class="aspect-[2/3] bg-dark-800 rounded bg-[url('https://image.tmdb.org/t/p/w500/84LRM6FvHlC3e5y68wI9pIhS0e4.jpg')] bg-cover bg-center"></div>
+                </div>
+                <div class="glass-panel rounded-lg p-1.5 cursor-pointer hover:scale-105 transition-transform hidden md:block" onclick="visitWebsite()">
+                    <div class="aspect-[2/3] bg-dark-800 rounded bg-[url('https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg')] bg-cover bg-center"></div>
+                </div>
+                <div class="glass-panel rounded-lg p-1.5 cursor-pointer hover:scale-105 transition-transform hidden lg:block" onclick="visitWebsite()">
+                    <div class="aspect-[2/3] bg-dark-800 rounded bg-[url('https://image.tmdb.org/t/p/w500/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg')] bg-cover bg-center"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 relative z-10 bg-dark-900/50 border-y border-white/5 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Feature 1 -->
+                <div class="glass-panel p-10 rounded-2xl">
+                    <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-6 border border-white/10 text-netflix shadow-[0_0_20px_rgba(229,9,20,0.2)]">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Endless Web Series</h3>
+                    <p class="text-gray-400 font-medium leading-relaxed">Binge-watch the latest seasons of your favorite shows. From Hollywood thrillers to K-Dramas and Anime, all organized by season and episode.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-panel p-10 rounded-2xl relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-50"></div>
+                    <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-6 border border-white/10 text-white relative z-10">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 relative z-10">Glass OS Experience</h3>
+                    <p class="text-gray-400 font-medium leading-relaxed relative z-10">Enjoy a premium, ultra-modern UI directly in your browser. Beautiful blurs, smooth animations, and a Netflix-like environment without any downloads.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-panel p-10 rounded-2xl">
+                    <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-6 border border-white/10 text-white">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Custom Profiles & Lists</h3>
+                    <p class="text-gray-400 font-medium leading-relaxed">Create your personal profile, choose an avatar, and add movies or web series to your "My List" to watch them anytime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DNS Setup Section (Crucial) -->
+    <section id="setup" class="py-24 relative z-10">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black mb-4">Ad-Free <span class="text-netflix">Streaming</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg font-medium">Moizflix uses external player servers which may contain pop-ups. To completely block them and get a flawless experience, configure your phone's DNS once.</p>
+            </div>
+
+            <div class="glass-panel p-8 md:p-12 rounded-3xl grid md:grid-cols-2 gap-12 items-center">
+                <!-- Visuals -->
+                <div class="relative">
+                    <div class="absolute inset-0 bg-netflix/10 blur-[50px] rounded-full"></div>
+                    <div class="bg-dark-800 rounded-2xl p-6 border border-white/10 relative z-10 shadow-2xl">
+                        <h3 class="text-lg font-bold text-gray-300 mb-6 flex items-center gap-2">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                            Network Settings
+                        </h3>
+                        
+                        <div class="space-y-3">
+                            <div class="bg-dark-900 rounded-lg p-4 border border-white/5 flex justify-between items-center opacity-50">
+                                <span class="text-sm font-medium">Automatic</span>
+                            </div>
+                            <div class="bg-dark-900 rounded-lg p-4 border border-white/5 flex justify-between items-center opacity-50">
+                                <span class="text-sm font-medium">Off</span>
+                            </div>
+                            <div class="bg-[#1A1A1A] rounded-lg p-4 border border-netflix ring-1 ring-netflix/30">
+                                <span class="text-xs text-netflix font-bold uppercase tracking-wider block mb-1">Private DNS provider hostname</span>
+                                <code class="text-white font-mono text-base">dns.adguard.com</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Steps -->
+                <div class="space-y-8">
+                    <div class="flex gap-5">
+                        <div class="text-4xl font-black text-white/20">1</div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Open Device Settings</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">Navigate to your device's <b>Settings</b> > <b>Connections</b> or <b>Network & Internet</b>.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-5">
+                        <div class="text-4xl font-black text-white/20">2</div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Find Private DNS</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">Go to <b>More Connection Settings</b> and select <b>Private DNS</b>.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-5">
+                        <div class="text-4xl font-black text-netflix">3</div>
+                        <div>
+                            <h4 class="text-xl font-bold text-white mb-1">Enter Hostname</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed">Select <b>"Private DNS provider hostname"</b>, enter <code class="text-netflix font-mono bg-white/5 px-1.5 py-0.5 rounded border border-white/10">dns.adguard.com</code> and hit Save.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="max-w-4xl mx-auto px-6 pb-24 w-full relative z-10">
+        <div class="glass-panel rounded-3xl p-12 text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-netflix"></div>
+            
+            <h2 class="text-3xl md:text-5xl font-black text-white mb-6">Ready to dive in?</h2>
+            <p class="text-gray-400 text-lg mb-8 max-w-xl mx-auto font-medium">Join now to access thousands of HD movies and web series straight from your browser.</p>
+            
+            <button onclick="visitWebsite()" class="netflix-btn text-white font-bold text-xl py-5 px-12 rounded mx-auto flex items-center justify-center gap-2">
+                <span id="cta-btn-text">Open Moizflix Web App</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-nav py-8 border-t border-white/10 relative z-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <h1 class="font-black text-xl tracking-tighter text-netflix">MOIZFLIX</h1>
+            <p class="text-sm text-gray-500 font-medium">© 2026 Moizflix Web Application. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Redirect logic to Netlify App
+        function visitWebsite() {
+            const btnText = document.getElementById('cta-btn-text');
+            if(btnText) btnText.innerText = "Loading Platform...";
+            
+            // Visual feedback on all buttons
+            document.querySelectorAll('button').forEach(btn => {
+                if(btn.classList.contains('netflix-btn')) {
+                    btn.style.opacity = '0.8';
+                    btn.style.transform = 'scale(0.98)';
+                }
+            });
+
+            // Redirect exactly to the URL requested
+            setTimeout(() => {
+                window.location.href = "https://moizflix-home.netlify.app/"; 
+            }, 300);
+        }
+    </script>
+</body>
+</html>
